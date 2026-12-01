@@ -37,8 +37,9 @@
 | **ระบบปฏิบัติการ** | Windows (เพราะกล่องซับต้องคลิกทะลุได้) ส่วนตัวอ่านจอกับตัวแปลใช้ได้ทุกระบบ |
 | **Python** | 3.8 ขึ้นไป |
 
-🛑 **ต้องติดตั้ง Python เองก่อน** และตอนติดตั้ง **ต้องติ๊ก `Add Python to PATH`** ด้วย
-ไม่งั้น `setup.bat` จะบอกว่าหาไม่เจอ → [python.org/downloads](https://www.python.org/downloads/)
+🛑 **ต้องติดตั้ง Python เองก่อน** และที่หน้าแรกของตัวติดตั้ง **ต้องติ๊ก `Add python.exe to PATH`** ด้วย
+ไม่งั้น `setup.bat` จะบอกว่าหาไม่เจอ → ใช้ตัวติดตั้งแบบเดิม [python-3.15.2-amd64.exe](https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe) (3.11–3.15 ใช้ได้หมด)
+ปุ่มดาวน์โหลดใหญ่บนหน้า python.org ตอนนี้ให้ *Python install manager* ซึ่งไม่มีช่องนี้ให้ติ๊ก
 
 ---
 

@@ -86,6 +86,11 @@ class SetupBat(unittest.TestCase):
     def test_no_python_at_all_still_says_so_and_waits(self):
         out, game = self.run_setup(with_shim=False)
         self.assertIn("Python is not installed", out)
+        # python.org's big button gives the install manager, which has no PATH box (a player, 1 Dec
+        # 2026): the message names the classic installer and the box by the words on its screen
+        self.assertIn("https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe", out)
+        self.assertIn('tick "Add python.exe to PATH"', out)
+        self.assertNotIn("python.org/downloads", out)
         self.assertIn("Press any key", out)
         self.assertFalse(os.path.exists(os.path.join(game, ".venv")))
 

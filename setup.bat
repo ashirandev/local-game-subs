@@ -21,11 +21,17 @@ REM Python's own launcher, `py`, is there even when "Add Python to PATH" was lef
 REM newer Python install manager has no such box at all (a player on 15 Oct 2026: Python installed,
 REM `python` not found). <nul: if it asks a question, it gets an answer instead of a hidden wait. The
 REM install manager downloads a Python on its first run, so say something before a silent minute.
+REM The message below names the classic installer by its full address: python.org's big download
+REM button now gives the install manager, which has no PATH box to tick (a player, 1 Dec 2026).
 echo Looking for Python ^(the first run may download it, which can take a minute^)...
 call py --version <nul >nul 2>&1
 if errorlevel 1 (
-  echo Python is not installed, or it was installed without "Add Python to PATH".
-  echo Get it from https://www.python.org/downloads/ and tick that box during setup.
+  echo Python is not installed, or it was installed without "Add python.exe to PATH".
+  echo.
+  echo Get the classic installer, which still has that box:
+  echo   https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe
+  echo On its first screen, tick "Add python.exe to PATH" at the bottom, then click Install Now.
+  echo Any Python from 3.11 to 3.15 works. Then double-click this file again.
   echo.
   pause
   exit /b 1
@@ -77,7 +83,9 @@ echo.
 :done
 if defined SKIPCHECK goto quiet
 echo.
-echo When that says PASS, start a game and double-click play.bat
+echo When that says PASS, double-click play.bat, before you start the game.
+echo play.bat opens the settings window: pick the model, font and colours, then press Start.
+echo This setup window never opens it.
 echo.
 pause
 

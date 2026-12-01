@@ -102,7 +102,7 @@ Everything is free. `gamesubs setup` fetches the model for you, but if you would
 
 | what | where | size |
 |---|---|---|
-| **Python** | [python.org/downloads](https://www.python.org/downloads/) — tick *Add Python to PATH* | ~30 MB |
+| **Python** | [the classic installer](https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe) (any of 3.11–3.15 works) — on its first screen tick *Add python.exe to PATH*. The big button on python.org's download page now gives the *Python install manager*, which has no such box | ~38 MB |
 | **llama.cpp** | `setup` fetches this for you. By hand: [github.com/ggml-org/llama.cpp/releases](https://github.com/ggml-org/llama.cpp/releases) — take the newest **b-numbered** release, not the one GitHub labels *Latest* (that tag carries no binaries), and pick `bin-win-cuda-*` **plus** its matching `cudart-*` runtime zip, or `bin-win-vulkan-*` on its own | 34–515 MB |
 | **The model** | [gemma-4-E2B-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf) | 2.9 GB |
 | **Vision projector** | [mmproj-BF16.gguf](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/mmproj-BF16.gguf) — save it as `mmproj-E2B-BF16.gguf` | 941 MB |

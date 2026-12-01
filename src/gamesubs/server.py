@@ -319,6 +319,40 @@ def _human(n):
     return "%.1f GB" % (n / 1073741824.0) if n >= 1073741824 else "%.0f MB" % (n / 1048576.0)
 
 
+# Wide enough to cover the longest progress line, and under the 80 columns of an old console, so the
+# carriage return overwrites the whole previous line instead of leaving its tail behind.
+LINE = 76
+
+
+def _time_left(seconds):
+    if seconds < 60:
+        return "under a minute left"
+    minutes = int(round(seconds / 60.0))
+    if minutes < 60:
+        return "about %d min left" % minutes
+    return "about %d h %02d min left" % divmod(minutes, 60)
+
+
+def progress_line(got, total, start, elapsed):
+    """The download's progress line: percent, sizes, speed, and how long is left.
+
+    WHY THE TIME LEFT. A player on 1 Dec 2026 thought setup had frozen with no window: it was 35
+    minutes into a 4.1 GB model at 2 MB/s, and a percentage that creeps does not say whether to wait
+    or to give up. "about 35 min left" does.
+
+    The speed counts only what came down in THIS run (got - start). Counting what an earlier run
+    left on disk, as it used to, made a resumed download show gigabytes a second, and a time left
+    near zero, for exactly the player who had already waited once.
+    """
+    rate = (got - start) / max(elapsed, 0.001)
+    if elapsed < 3 or rate <= 0:
+        left = "working out the time left"
+    else:
+        left = _time_left((total - got) / rate)
+    return ("    %5.1f%%  %s / %s   %.1f MB/s   %s"
+            % (100.0 * got / total, _human(got), _human(total), rate / 1048576.0, left)).ljust(LINE)
+
+
 def sha256_of(path, chunk=1 << 22):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -391,12 +425,10 @@ def download(url, dest, label, sha256=None):
             got += len(chunk)
             if time.time() - last > 0.5:
                 last = time.time()
-                mb = got / 1048576.0 / max(time.time() - t0, 0.001)
-                sys.stdout.write("\r    %5.1f%%  %s / %s   %.1f MB/s   "
-                                 % (100.0 * got / total, _human(got), _human(total), mb))
+                sys.stdout.write("\r" + progress_line(got, total, have, last - t0))
                 sys.stdout.flush()
     r.close()
-    print("\r    done: %s%s" % (_human(got), " " * 30))
+    print("\r" + ("    done: %s" % _human(got)).ljust(LINE))
     if got != total:
         raise SystemExit("%s ended at %s, expected %s -- run setup again to resume."
                          % (label, _human(got), _human(total)))
@@ -437,6 +469,10 @@ def fetch_model(dest_dir=None, which=None):
     e = CATALOG[key]
     print("downloading %s into %s" % (e["repo"], d))
     print("(about %.1f GB in total -- it resumes if you stop it)" % e["gb"])
+    # A player on 1 Dec 2026 took this download for a freeze: no window had opened, and nothing said
+    # one would not until it was done.
+    print("This is the long part. Nothing else opens until it finishes, and the settings window")
+    print("comes after it, from play.bat. The line below shows the time left.")
     print("  %s" % (HF % e["repo"]))
     sums = hf_checksums(e["repo"])
     if not sums:

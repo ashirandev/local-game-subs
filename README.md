@@ -51,7 +51,7 @@ with pictures, no command line. The rest of this page is how it works and how it
 | **GPU** | ~4 GB of free VRAM. Measured use with the default model (E2B), its vision projector and an 8k context: **3.0 GB** — E4B: **4.6 GB** (Vulkan, RTX 5070 Ti, 2026-10-14) |
 | **Disk** | about 4.5 GB, all of it inside the program's own folder |
 | **OS** | Windows for the click-through overlay. The capture and translation halves are cross-platform |
-| **Python** | 3.8 or newer |
+| **Python** | 3.11 to 3.15 (64-bit) |
 
 **What the hardware actually buys you** — same five test images, same model, same answers, only
 the llama.cpp build changed. Measured on this machine with `gamesubs check`:

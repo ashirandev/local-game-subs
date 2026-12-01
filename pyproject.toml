@@ -7,7 +7,7 @@ name = "local-game-subs"
 version = "1.0.6"
 description = "Read a game's subtitles off your own screen with a small local vision model and show them translated, in an overlay. One machine, nothing uploaded."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Ashiran Arayachon" }]
 keywords = ["subtitles", "translation", "ocr", "vision-language-model", "llama.cpp", "overlay", "local-llm", "games"]

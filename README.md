@@ -5,6 +5,8 @@
 Read a game's subtitles off your own screen with a small local vision model, and show them
 translated in an overlay. One machine. Nothing is uploaded, nothing is stored.
 
+It is **subtitles, as text** — not a voice dub. The game's own audio is left as it is.
+
 ```
   screen ──► band ──► change gate ──► vision model ──► /current ──► overlay
    12 fps      ▲                            ▲

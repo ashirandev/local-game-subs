@@ -102,7 +102,7 @@ Everything is free. `gamesubs setup` fetches the model for you, but if you would
 
 | what | where | size |
 |---|---|---|
-| **Python** | [the classic installer](https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe) (any of 3.11–3.15 works) — on its first screen tick *Add python.exe to PATH*. The big button on python.org's download page now gives the *Python install manager*, which has no such box | ~38 MB |
+| **Python** | `setup` installs it for you when there is none: press Enter and it fetches the official installer from python.org, checks it is signed by the Python Software Foundation, and installs it for your Windows user with *Add python.exe to PATH* ticked. By hand: [the classic installer](https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe) (any of 3.11–3.15 works) — on its first screen tick *Add python.exe to PATH*. The big button on python.org's download page now gives the *Python install manager*, which has no such box | ~38 MB |
 | **llama.cpp** | `setup` fetches this for you. By hand: [github.com/ggml-org/llama.cpp/releases](https://github.com/ggml-org/llama.cpp/releases) — take the newest **b-numbered** release, not the one GitHub labels *Latest* (that tag carries no binaries), and pick `bin-win-cuda-*` **plus** its matching `cudart-*` runtime zip, or `bin-win-vulkan-*` on its own | 34–515 MB |
 | **The model** | [gemma-4-E2B-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf) | 2.9 GB |
 | **Vision projector** | [mmproj-BF16.gguf](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/mmproj-BF16.gguf) — save it as `mmproj-E2B-BF16.gguf` | 941 MB |
@@ -173,7 +173,9 @@ local-game-subs   setup.bat  play.bat        <- what you double-click
 
 Nothing is written to your home folder, your registry, or your system Python. **Uninstalling is
 deleting the folder**, and that really is all of it — no 4 GB left behind in a hidden directory
-after the tool that put it there is gone.
+after the tool that put it there is gone. The one exception is Python itself, when you had none
+and pressed Enter to let setup install it: that is an ordinary Python install, and Windows'
+*Installed apps* removes it like any other.
 
 Move the folder anywhere and it keeps working. Want the big files somewhere else — a second
 drive, or shared between two copies? Set `GAMESUBS_HOME` to that path.

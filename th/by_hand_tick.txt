@@ -1,0 +1,1 @@
+  หน้าแรกของตัวติดตั้ง ติ๊กช่อง "Add python.exe to PATH" ด้านล่างก่อน แล้วกด Install Now

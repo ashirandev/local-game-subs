@@ -26,8 +26,13 @@ Press Enter and it fetches both, then starts. **Every run after that starts imme
 The download resumes if you stop it, and everything lands inside that one folder —
 uninstalling is deleting the folder.
 
-You need **Python 3.8 or newer**, installed with *Add Python to PATH* ticked. If it is
-missing, the first run says so and links you to the download.
+You need **Python 3.11 to 3.15**. If there is none, the first run offers to install it for you:
+press Enter and it downloads the official installer from python.org, checks it is signed by the
+Python Software Foundation, and installs it for your Windows user with *Add python.exe to PATH*
+already ticked. Type N instead and it gives you the link to do it yourself.
+
+Every black window that waits says **Press ENTER to close this window**, in English and Thai. It
+is not asking for a key, a code or a password.
 
 > `setup.bat` still exists if you would rather fetch everything ahead of time. It is no
 > longer a step you have to know about.

@@ -1,6 +1,8 @@
 @echo off
 REM Double-click this. On the very first run it offers to fetch what it needs; after that it
 REM just starts. Everything it installs stays inside THIS folder, so uninstalling is deleting it.
+REM Code page UTF-8, for the Thai lines in th\; see setup.bat for why every wait says it only wants Enter.
+chcp 65001 >nul
 cd /d "%~dp0"
 set PYTHONPATH=%~dp0src;%PYTHONPATH%
 set PYTHONIOENCODING=utf-8
@@ -24,12 +26,18 @@ echo   home folder, or your system Python. Uninstalling is deleting this folder.
 echo.
 echo   It resumes if you stop it, so a lost connection is not a lost download.
 echo.
+type "%~dp0th\first_run.txt"
+echo.
+type "%~dp0th\ask_fetch.txt"
 set /p GO=  Press ENTER to fetch them now, or type N and press ENTER to cancel:
 if /i "%GO%"=="N" (
   echo.
   echo   Nothing was downloaded. Run this again whenever you want to.
+  type "%~dp0th\nothing_fetched.txt"
   echo.
-  pause
+  echo   Press ENTER to close this window.
+  type "%~dp0th\close.txt"
+  pause >nul
   exit /b 0
 )
 
@@ -39,7 +47,9 @@ if not exist "%VENVPY%" (
   echo.
   echo   Setup did not finish, so there is nothing to start yet. The message above says why.
   echo.
-  pause
+  echo   Press ENTER to close this window.
+  type "%~dp0th\close.txt"
+  pause >nul
   exit /b 1
 )
 
@@ -50,4 +60,6 @@ echo.
 :play
 "%VENVPY%" -u -X utf8 -m gamesubs play %*
 echo.
-pause
+echo   Press ENTER to close this window.
+type "%~dp0th\close.txt"
+pause >nul
